@@ -1,0 +1,59 @@
+Verificación de la puerta P2 sobre la imputación (modelo perinatal, versión 2b, desarrollo 2016-2021)
+
+== Development sample (2016-2021, all records)
+filas                                                             600442.0
+eventos                                                           149057.0
+muertes fetales                                                   102529.0
+muertes neonatales precoces                                        46528.0
+% de registros con un desconocido, no eventos (ponderado)             13.8
+% de registros con un desconocido, muertes fetales                    46.9
+% de registros con un desconocido, muertes neonatales precoces        31.8
+
+== AUROC por estrategia de imputación (validación cruzada de 5 particiones, recalibrada, mismas particiones)
+                                           mediana  sorteo aleatorio  mediana + indicadores  nativa
+todos los registros                         0.7455            0.7234                 0.7699  0.7704
+muertes fetales vs no eventos               0.7602            0.7318                 0.7925  0.7930
+muertes neonatales precoces vs no eventos   0.7131            0.7049                 0.7200  0.7205
+registros completos                         0.6889            0.6901                 0.6903  0.6909
+registros con un desconocido                0.7386            0.7025                 0.8260  0.8267
+
+== Diferencia de AUROC con la imputación por la mediana, todos los registros (bootstrap pareado, IC 95%)
+                       diferencia vs mediana    2.5%   97.5%
+sorteo aleatorio                     -0.0221 -0.0227 -0.0215
+mediana + indicadores                 0.0244  0.0238  0.0251
+nativa                                0.0249  0.0243  0.0257
+
+== Recuperabilidad de los faltantes: AUROC para «el registro tenía un desconocido» con los predictores imputados
+mediana             0.9130
+sorteo aleatorio    0.7695
+
+== Decisión (puerta P2, imputación)
+AUROC mediana                                                                                                              0.7455
+AUROC sorteo aleatorio                                                                                                     0.7234
+la imputación por la mediana lleva una señal importante del formulario (caída > 0.005 con IC por debajo de 0)                  Sí
+imputación para la versión 3                                                                                     sorteo aleatorio
+
+== Objetivo original: mejores pares de sensibilidad y especificidad (todos los registros, predicciones fuera de muestra de 5 particiones)
+                                       mediana sorteo aleatorio
+punto de equilibrio: sensibilidad        0.679            0.661
+punto de equilibrio: especificidad       0.679            0.661
+punto de equilibrio: corte de riesgo    0.0052           0.0054
+especificidad con sensibilidad >= 0.75    0.58            0.541
+sensibilidad con especificidad >= 0.75   0.616             0.58
+algún umbral da las dos >= 0.75             No               No
+
+== Modelo limpio (imputación por sorteo aleatorio): AUROC en 3 repeticiones de la validación cruzada de 5 particiones
+repetición 1                                    0.7234
+repetición 2                                    0.7237
+repetición 3                                    0.7238
+promedio                                        0.7236
+DE entre repeticiones                           0.0002
+IC 95% (bootstrap de la repetición 1)    0.7218-0.7252
+
+== Puerta P4: clasificación final del modelo con la imputación limpia
+imputación del modelo final                                                                                                            sorteo aleatorio
+AUROC (todos los registros, promedio de la validación cruzada 3 x 5 particiones)                                                                 0.7236
+C1 eventos ya presentes                                                             cumple por diseño (la información prenatal es previa a todo evento)
+C2 desenlace con tiempo (AUROC >= 0.75)                                                                                                       NO cumple
+C3 sesgo de detección                                                                                                                         no aplica
+clasificación                                                                                                                        SEÑAL INSUFICIENTE

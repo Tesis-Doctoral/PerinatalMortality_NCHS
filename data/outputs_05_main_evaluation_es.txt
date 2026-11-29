@@ -1,0 +1,84 @@
+Evaluación formal del modelo perinatal (prenatal, opción A)
+
+== Datos
+                           productos  eventos  filas de la muestra
+desarrollo 2016-2021        22681046   149057               600442
+prueba temporal 2022-2023    7282230    45117               189841
+
+== Validación interna: validación cruzada 3 x 5, recalibrada (desarrollo 2016-2021)
+                                     XGB       LR
+eventos en el 5% superior (%)    30.9340  26.7323
+eventos en el 10% superior (%)   41.1762  38.4587
+AUROC                             0.7389   0.7220
+AUPRC                             0.0579   0.0351
+prevalencia                       0.0066   0.0066
+Brier                             0.0063   0.0064
+pendiente de calibración          1.0280   0.9627
+intercepto de calibración         0.0066   0.0005
+observado/esperado                1.0065   1.0004
+ECE                               0.0002   0.0004
+AUROC 2.5%                        0.7374   0.7206
+AUPRC 2.5%                        0.0556   0.0341
+pendiente de calibración 2.5%     1.0229   0.9620
+intercepto de calibración 2.5%    0.0037  -0.0028
+observado/esperado 2.5%           1.0036   0.9973
+AUROC 97.5%                       0.7402   0.7235
+AUPRC 97.5%                       0.0610   0.0366
+pendiente de calibración 97.5%    1.0453   0.9629
+intercepto de calibración 97.5%   0.0146   0.0060
+observado/esperado 97.5%          1.0143   1.0059
+DE del AUROC entre repeticiones   0.0000   0.0000
+
+== Validación temporal: desarrollo 2016-2021, prueba única 2022-2023
+                                     XGB       LR
+eventos en el 5% superior (%)    29.5343  25.8816
+eventos en el 10% superior (%)   40.1844  37.2631
+AUROC                             0.7345   0.7164
+AUPRC                             0.0493   0.0319
+prevalencia                       0.0062   0.0062
+Brier                             0.0060   0.0061
+pendiente de calibración          0.9809   0.9812
+intercepto de calibración        -0.1090  -0.1080
+observado/esperado                0.9000   0.8999
+ECE                               0.0007   0.0008
+AUROC 2.5%                        0.7319   0.7136
+AUPRC 2.5%                        0.0462   0.0299
+pendiente de calibración 2.5%     0.9322   0.9804
+intercepto de calibración 2.5%   -0.1180  -0.1160
+observado/esperado 2.5%           0.8922   0.8931
+AUROC 97.5%                       0.7375   0.7192
+AUPRC 97.5%                       0.0542   0.0342
+pendiente de calibración 97.5%    0.9819   0.9827
+intercepto de calibración 97.5%  -0.0989  -0.1009
+observado/esperado 97.5%          0.9086   0.9061
+
+== Análisis de sensibilidad (XGBoost, predicciones fuera de muestra)
+                                           productos (ponderados)   eventos   AUROC
+todos los productos (principal)                        22718307.0  149057.0  0.7389
+solo registros completos (D3)                          20246662.0   92762.0  0.6892
+28 semanas o más                                       22548947.0   86097.0  0.7121
+muertes fetales vs sin evento                          22671779.0  102529.0  0.7530
+muertes fetales anteparto vs sin evento                22618220.0   48970.0  0.7332
+muertes neonatales precoces vs sin evento              22615778.0   46528.0  0.7078
+
+== Puerta P4: clasificación del modelo principal (XGBoost)
+C1 eventos ya presentes                            cumple por diseño (la información prenatal es previa a todo evento)
+C2 desenlace con tiempo                      NO cumple (AUROC 0.739, 95% CI 0.737-0.740; required >= 0.75 and >= 0.70)
+C3 sesgo de detección                                                 no aplica (el desenlace no depende de un examen)
+C4 estabilidad en el tiempo           cumple (temporal AUROC 0.735; slope 0.98, requerido 0.90-1.10; 95% CI 0.93-0.98)
+eventos en el 10% superior vs azar                                                                          4.12 veces
+clasificación                                                                                       SEÑAL INSUFICIENTE
+
+== Matriz de confusión de XGBoost (fuera de muestra, ponderada a la población de desarrollo)
+                 VP      FN       FP        VN  exactitud  sensibilidad  especificidad     VPP      VPN
+alertados                                                                                              
+10% superior  61417   87640  2210450  20358800     0.8988         0.412         0.9021  0.0270  0.99571
+5% superior   46087  102970  1089850  21479400     0.9475         0.309         0.9517  0.0406  0.99523
+
+== Curva de decisión (XGBoost)
+        beneficio neto del modelo  beneficio neto de tratar a todos  % alertados
+umbral                                                                          
+0.005                     0.00279                           0.00157        35.98
+0.010                     0.00174                          -0.00347        12.22
+0.020                     0.00107                          -0.01371         3.68
+0.050                     0.00052                          -0.04573         0.83

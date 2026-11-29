@@ -1,0 +1,64 @@
+Ítems 16 y 20a a 20c de TRIPOD+AI: flujo de los productos del embarazo y distribuciones de desarrollo frente a la prueba temporal (solo agregados)
+
+== Flujo de los productos del embarazo por período (ítem 20a)
+                                                                  desarrollo 2016-2021 prueba temporal 2022-2023
+registros en los archivos del NCHS: nacidos vivos                             22669736                   7281110
+registros en los archivos del NCHS: muertes fetales                             278488                     79687
+excluidos: madre no residente en EE. UU.                                         51788                     17647
+excluidos: edad gestacional desconocida                                          25796                      7958
+excluidos: edad gestacional menor de 22 semanas                                 189594                     52962
+excluidos: edad gestacional mayor de 47 semanas                                      0                         0
+población analizada (22-47 semanas): productos                                22681046                   7282230
+población analizada: nacidos vivos                                            22578517                   7251350
+población analizada: muertes fetales                                            102529                     30880
+muertes perinatales (eventos)                                                   149057                     45117
+eventos: muertes fetales                                                        102529                     30880
+eventos: muertes neonatales precoces (0 a 6 días)                                46528                     14237
+muertes perinatales por 1.000                                                     6.57                      6.20
+registros completos (24 parámetros de la versión 1)                           20198572                   6521342
+eventos en los registros completos                                               92762                     28657
+muestra del modelo: todos los eventos + 2% de los demás productos               600442                    189841
+
+== Desenlace y predictores de la versión 2b por período (ítems 16, 20b y 20c; toda la población, sin muestreo)
+                                             medida desarrollo 2016-2021  desarrollo 2016-2021: % desconocido prueba temporal 2022-2023  prueba temporal 2022-2023: % desconocido  diferencia estandarizada
+muerte perinatal                          por 1.000                 6.57                                  0.0                      6.20                                       0.0                    -0.005
+muerte fetal                              por 1.000                 4.52                                  0.0                      4.24                                       0.0                    -0.004
+muerte neonatal precoz                    por 1.000                 2.05                                  0.0                      1.96                                       0.0                    -0.002
+muerte perinatal de 28 semanas o más      por 1.000                 3.80                                  0.0                      3.70                                       0.0                    -0.002
+algún predictor desconocido (versión 1)           %                 14.0                                  0.0                      13.4                                       0.0                    -0.018
+age                                      media (DE)           29.0 (5.8)                                  0.0                29.5 (5.8)                                       0.0                     0.087
+race_black                                        %                 14.6                                  0.9                      14.0                                       0.9                    -0.018
+race_hispanic                                     %                 23.8                                  0.9                      26.2                                       0.9                     0.054
+race_asian                                        %                  6.3                                  0.9                       6.0                                       0.9                    -0.012
+race_other                                        %                  3.3                                  0.9                       3.4                                       0.9                     0.010
+educ_some_college                                 %                 28.2                                  1.4                      26.1                                       1.8                    -0.048
+educ_bachelor_plus                                %                 33.3                                  1.4                      35.9                                       1.8                     0.054
+born_outside_us                                   %                 22.5                                  0.2                      23.1                                       0.2                     0.015
+wic                                               %                 35.0                                  1.2                      30.9                                       1.2                    -0.088
+prior_living_1                                    %                 32.0                                  0.2                      31.3                                       0.2                    -0.016
+prior_living_2plus                                %                 29.6                                  0.2                      29.2                                       0.2                    -0.008
+prior_child_died                                  %                  1.2                                  0.3                       1.2                                       0.3                    -0.005
+interval_lt18                                     %                  5.9                                  4.6                       5.9                                       4.2                     0.001
+interval_18_59                                    %                 37.5                                  4.6                      37.1                                       4.2                    -0.008
+interval_60plus                                   %                 16.9                                  4.6                      16.6                                       4.2                    -0.009
+prior_cesarean                                    %                 15.5                                  0.1                      15.4                                       0.2                    -0.003
+bmi                                      media (DE)           27.2 (6.8)                                  2.3                27.8 (6.9)                                       2.2                     0.086
+smoked_before_pregnancy                           %                  8.0                                  0.5                       4.2                                       0.4                    -0.157
+care_after_first_trimester                        %                 20.6                                  2.4                      21.2                                       2.0                     0.016
+no_prenatal_care                                  %                  1.8                                  2.4                       2.2                                       2.0                     0.028
+pregestational_diabetes                           %                  1.0                                  0.1                       1.2                                       0.2                     0.023
+chronic_hypertension                              %                  2.2                                  0.1                       3.1                                       0.2                     0.053
+infertility_treatment                             %                  2.0                                  0.1                       2.4                                       0.2                     0.033
+multiple_pregnancy                                %                  3.3                                  0.0                       3.2                                       0.0                    -0.008
+gestational_diabetes                              %                  7.0                                  0.1                       8.2                                       0.2                     0.045
+gestational_hypertension                          %                  7.5                                  0.1                       9.8                                       0.2                     0.083
+eclampsia                                         %                  0.3                                  0.1                       0.3                                       0.2                    -0.003
+smoked_during_pregnancy                           %                  6.1                                  0.5                       3.3                                       0.4                    -0.132
+mother_height                            media (DE)           64.1 (2.8)                                  0.6                64.1 (2.9)                                       0.5                    -0.024
+cigarettes_first_trimester               media (DE)            0.6 (3.1)                                  0.5                 0.4 (2.4)                                       0.4                    -0.102
+fertility_drugs                                   %                  0.8                                  0.2                       0.8                                       0.2                     0.005
+assisted_reproduction                             %                  1.2                                  0.2                       1.8                                       0.2                     0.046
+male_product                                      %                 51.1                                  0.0                      51.1                                       0.0                    -0.000
+lmp_month_sin                            media (DE)         -0.02 (0.70)                                  4.6              -0.01 (0.70)                                       4.3                     0.009
+lmp_month_cos                            media (DE)          0.02 (0.71)                                  4.6               0.02 (0.71)                                       4.3                    -0.002
+Diferencia estandarizada = (temporal - desarrollo) / DE combinada, con los valores conocidos; |d| >= 0,10 es el umbral usual de una diferencia relevante. Variables con |d| >= 0,10: smoked_before_pregnancy, smoked_during_pregnancy, cigarettes_first_trimester. lmp_month_sin y lmp_month_cos codifican el mes de la última menstruación sobre un círculo.

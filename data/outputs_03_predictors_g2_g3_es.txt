@@ -1,0 +1,84 @@
+Tabla de predictores y puertas P2 y P3 del modelo perinatal (solo salida agregada)
+
+== Q-P1 Tabla contrato: 29963276 productos, 24 parámetros; % faltante por predictor
+                                  %_faltante
+edad                                    0.00
+raza_negra                              0.92
+raza_hispana                            0.92
+raza_asiática                           0.92
+raza_otra                               0.92
+educ_algo_de_universidad                1.49
+educ_pregrado_o_más                     1.49
+nacida_fuera_EEUU                       0.23
+wic                                     1.19
+hijos_vivos_previos_1                   0.17
+hijos_vivos_previos_2_o_más             0.17
+hijo_previo_fallecido                   0.28
+intervalo_menor_18                      4.50
+intervalo_18_59                         4.50
+intervalo_60_o_más                      4.50
+cesárea_previa                          0.13
+imc                                     2.28
+fumó_antes_del_embarazo                 0.48
+control_después_primer_trimestre        2.31
+sin_control_prenatal                    2.31
+diabetes_pregestacional                 0.13
+hipertensión_crónica                    0.13
+tratamiento_de_infertilidad             0.13
+embarazo_múltiple                       0.00
+
+== Puerta P2: verificaciones de diseño
+ningún campo del parto, del producto, del desenlace o excluido entre los predictores                   Sí
+ningún indicador de faltante entre los predictores                                                     Sí
+la unidad de análisis es el producto y el grupo es la propia unidad (sin identificador de la madre)    Sí
+
+== Verificación de fuga P2: productos según el número de campos desconocidos (años de desarrollo)
+                productos  %_productos
+n_desconocidos                        
+0                20198572        89.05
+1                  591646         2.61
+2                  509795         2.25
+3                  949750         4.19
+4                  151598         0.67
+5                   80132         0.35
+6                  125366         0.55
+7                   23857         0.11
+8                   19607         0.09
+9                   12901         0.06
+10                   4667         0.02
+11                   3523         0.02
+12                   2288         0.01
+13                   1657         0.01
+14                   1050         0.00
+15                    941         0.00
+16                    654         0.00
+17                    849         0.00
+18                    430         0.00
+19                   1182         0.01
+20                    158         0.00
+21                    143         0.00
+22                    280         0.00
+
+== Verificación de fuga P2: AUROC del número de campos desconocidos por sí solo
+0.639
+
+== Puerta P3: tamaño de muestra (Riley et al.)
+productos de desarrollo                                     22681046
+eventos de desarrollo                                         149057
+prevalencia                                                  0.00657
+parámetros candidatos                                             24
+eventos por parámetro                                         6210.7
+muestra usada (todos los eventos + 3% de los no eventos)      825892
+R2 de Cox-Snell observado (validación cruzada)                0.0058
+R2 de Cox-Snell máximo                                        0.0761
+% del máximo                                                     7.6
+n requerido (encogimiento)                                     37147
+n requerido (optimismo)                                         6278
+n requerido (riesgo global)                                       11
+n requerido                                                    37147
+eventos requeridos                                               245
+parámetros soportados                                          14654
+puerta P3                                                     CUMPLE
+
+== Regla del algoritmo principal (eventos por parámetro >= 20: el mejor algoritmo base de una corrida preliminar)
+eventos por parámetro = 6210.7

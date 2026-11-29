@@ -1,0 +1,12 @@
+# Exact versions of the environment that ran the notebooks (Python 3.11.9, Windows; .venv of this repository).
+# Install with: pip install -r requirements.txt
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.17.1
+scikit-learn==1.9.1
+xgboost==3.2.0
+catboost==1.2.10
+interpret==0.7.8
+matplotlib==3.11.2
+ipykernel==7.4.0
